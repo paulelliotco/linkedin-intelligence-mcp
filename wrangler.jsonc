@@ -1,0 +1,51 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "linkedin-intelligence-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-04-12",
+  "workers_dev": false,
+  "secrets": {
+    "required": ["EXA_API_KEY"]
+  },
+  "vars": {
+    "MAX_RESULTS": "5",
+    "DEFAULT_RESULTS": "3",
+    "EXA_TIMEOUT_MS": "8000",
+    "CACHE_TTL_MS": "300000",
+    "RATE_LIMIT_WINDOW_MS": "60000",
+    "RATE_LIMIT_MAX_REQUESTS": "30",
+    "MCP_DISABLED": "false"
+  },
+  "env": {
+    "staging": {
+      "workers_dev": true,
+      "secrets": {
+        "required": ["EXA_API_KEY"]
+      },
+      "vars": {
+        "MAX_RESULTS": "5",
+        "DEFAULT_RESULTS": "3",
+        "EXA_TIMEOUT_MS": "8000",
+        "CACHE_TTL_MS": "300000",
+        "RATE_LIMIT_WINDOW_MS": "60000",
+        "RATE_LIMIT_MAX_REQUESTS": "30",
+        "MCP_DISABLED": "false"
+      }
+    },
+    "production": {
+      "workers_dev": true,
+      "secrets": {
+        "required": ["EXA_API_KEY"]
+      },
+      "vars": {
+        "MAX_RESULTS": "5",
+        "DEFAULT_RESULTS": "3",
+        "EXA_TIMEOUT_MS": "8000",
+        "CACHE_TTL_MS": "300000",
+        "RATE_LIMIT_WINDOW_MS": "60000",
+        "RATE_LIMIT_MAX_REQUESTS": "30",
+        "MCP_DISABLED": "true"
+      }
+    }
+  }
+}

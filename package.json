@@ -1,0 +1,38 @@
+{
+  "name": "linkedin-intelligence-mcp",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "dev:staging": "wrangler dev --env staging",
+    "dev:production": "wrangler dev --env production",
+    "whoami": "wrangler whoami",
+    "preflight:staging": "wrangler deploy --env staging --dry-run --outdir .wrangler-out/staging --message \"staging preflight\" --strict",
+    "preflight:production": "wrangler deploy --env production --dry-run --outdir .wrangler-out/production --message \"production preflight\" --strict",
+    "deploy:staging": "node scripts/deploy-env.mjs staging \"staging rollout\"",
+    "deploy:production": "node scripts/deploy-env.mjs production \"production dark launch\"",
+    "deploy:production:dark": "node scripts/deploy-env.mjs production \"production dark launch\"",
+    "deploy:production:live": "node scripts/deploy-env.mjs production \"production enable mcp\" --var MCP_DISABLED:false",
+    "smoke": "node scripts/smoke-test.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "description": "Cloudflare-hosted LinkedIn intelligence MCP for find, validate, and map workflows.",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260412.1",
+    "@types/node": "^25.6.0",
+    "typescript": "^6.0.2",
+    "vitest": "^4.1.4",
+    "wrangler": "^4.81.1"
+  }
+}

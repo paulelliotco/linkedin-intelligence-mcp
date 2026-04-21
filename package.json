@@ -20,10 +20,29 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit"
   },
-  "keywords": [],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "linkedin",
+    "cloudflare-workers",
+    "exa",
+    "people-search",
+    "company-research",
+    "sales-intelligence",
+    "prospecting",
+    "agent-tools"
+  ],
   "author": "",
   "license": "MIT",
-  "description": "Cloudflare-hosted LinkedIn intelligence MCP for find, validate, and map workflows.",
+  "description": "Cloudflare Worker MCP server for LinkedIn-grounded people and company research with validated, normalized outputs.",
+  "homepage": "https://github.com/paulelliotco/linkedin-intelligence-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/paulelliotco/linkedin-intelligence-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/paulelliotco/linkedin-intelligence-mcp/issues"
+  },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
     "zod": "^4.3.6"
